@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phiếu Học Tập Lớp 12 - Chinh Phục Chuyên Đề Polymer</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --primary: #4f46e5;
+      --primary-dark: #3730a3;
+      --primary-soft: #eef2ff;
+      --cyan: #0891b2;
+      --cyan-soft: #ecfeff;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --rose: #dc2626;
+      --rose-soft: #fef2f2;
+      --border: #cbd5e1;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 22px;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: radial-gradient(circle at top left, #1e1b4b, #0f172a 55%, #082f49);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    /* HERO BANNER */
+    .hero {
+      background: linear-gradient(135deg, #312e81 0%, #4f46e5 55%, #0284c7 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 28px 30px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.45);
+      margin-bottom: 18px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      margin: 4px 0 10px;
+      font-size: 27px;
+      line-height: 1.25;
+    }
+
+    .hero p {
+      margin: 0;
+      color: #e0e7ff;
+      font-size: 15px;
+    }
+
+    /* PROGRESS & STUDENT BAR */
+    .top-panel {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.22);
+    }
+
+    .student-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .student-grid label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+
+    .student-grid input {
+      width: 100%;
+      padding: 8px 11px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      font-size: 14px;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 7px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 11px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--cyan), var(--emerald));
+      transition: width 0.35s ease;
+    }
+
+    /* STAGE CARDS */
+    .stage-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.22);
+      border-top: 6px solid var(--primary);
+    }
+
+    .stage-card.s2 { border-top-color: var(--cyan); }
+    .stage-card.s3 { border-top-color: var(--amber); }
+    .stage-card.s4 { border-top-color: var(--emerald); }
+
+    .stage-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stage-badge {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .s2 .stage-badge { background: var(--cyan-soft); color: #0e7490; }
+    .s3 .stage-badge { background: var(--amber-soft); color: #b45309; }
+    .s4 .stage-badge { background: var(--emerald-soft); color: #047857; }
+
+    .stage-head h2 {
+      margin: 0;
+      font-size: 20px;
+      color: var(--ink);
+    }
+
+    .stage-goal {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      background: #f1f5f9;
+      padding: 5px 11px;
+      border-radius: 8px;
+    }
+
+    .concept-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin-bottom: 16px;
+      font-size: 14px;
+    }
+
+    .s2 .concept-box { border-left-color: var(--cyan); background: #f8fffe; }
+    .s3 .concept-box { border-left-color: var(--amber); background: #fffdf7; }
+    .s4 .concept-box { border-left-color: var(--emerald); background: #f7fefb; }
+
+    /* MINI POLYMER CALCULATOR */
+    .mini-calc {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+
+    .mini-calc-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+
+    .calc-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .calc-controls input,
+    .calc-controls select {
+      padding: 7px 10px;
+      border: 1.5px solid #94a3b8;
+      border-radius: 8px;
+      font-size: 13.5px;
+      background: #fff;
+    }
+
+    .calc-result {
+      margin-top: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    /* QUESTIONS */
+    .q-box {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      background: #fff;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .q-box.correct {
+      background: var(--emerald-soft);
+      border-color: #34d399;
+    }
+
+    .q-box.wrong {
+      background: var(--rose-soft);
+      border-color: #f87171;
+    }
+
+    .q-stem {
+      font-weight: 600;
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+
+    .q-num {
+      color: var(--primary);
+      font-weight: 800;
+      margin-right: 4px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+    }
+
+    .opt-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 11px;
+      border: 1.2px solid #cbd5e1;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 14px;
+      background: #f8fafc;
+    }
+
+    .opt-label:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .short-ans {
+      padding: 8px 12px;
+      border: 1.5px solid #94a3b8;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      min-width: 200px;
+      max-width: 100%;
+    }
+
+    .explain-box {
+      display: none;
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      background: rgba(255, 255, 255, 0.85);
+      border-left: 3px solid #64748b;
+    }
+
+    .explain-box.show {
+      display: block;
+    }
+
+    /* BOTTOM DOCK */
+    .dock {
+      position: sticky;
+      bottom: 14px;
+      background: rgba(15, 23, 42, 0.94);
+      color: #fff;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: var(--radius);
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .score-readout {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .rank-pill {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: #312e81;
+      color: #c7d2fe;
+    }
+
+    .dock-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-grade { background: #6366f1; color: #fff; }
+    .btn-grade:hover { background: #4f46e5; }
+    .btn-explain { background: #f59e0b; color: #0f172a; }
+    .btn-reset { background: #334155; color: #f8fafc; }
+    .btn-print { background: #10b981; color: #052e16; }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .dock, .mini-calc {
+        display: none !important;
+      }
+      .hero, .top-panel, .stage-card {
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+        break-inside: avoid;
+      }
+      .explain-box {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-tag">HÓA HỌC 12 • CHUYÊN ĐỀ POLYMER • HÀNH TRÌNH 4 CHẶNG</div>
+      <h1>CHINH PHỤC THẾ GIỚI POLYMER</h1>
+      <p>Khám phá từ mắt xích cơ bản đến phản ứng trùng hợp – trùng ngưng, vật liệu tổng hợp và bài toán định lượng trọng tâm kỳ thi THPT.</p>
+    </header>
+
+    <section class="top-panel">
+      <div class="student-grid">
+        <div>
+          <label for="hsName">Họ và tên</label>
+          <input id="hsName" type="text" placeholder="Nhập họ tên của bạn..." />
+        </div>
+        <div>
+          <label for="hsClass">Lớp</label>
+          <input id="hsClass" type="text" placeholder="Ví dụ: 12A1" />
+        </div>
+        <div>
+          <label for="hsTarget">Mục tiêu điểm</label>
+          <input id="hsTarget" type="text" placeholder="Ví dụ: 9.0+ Hóa học" />
+        </div>
+      </div>
+
+      <div class="progress-header">
+        <span id="progressText">Tiến độ hoàn thành: 0 / 12 câu</span>
+        <span id="progressPct">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </section>
+
+    <!-- CHẶNG 1 -->
+    <section class="stage-card s1">
+      <div class="stage-head">
+        <div>
+          <span class="stage-badge">CHẶNG 1 • KHỞI ĐỘNG</span>
+          <h2>Giải Mã Monome &amp; Mắt Xích</h2>
+        </div>
+        <div class="stage-goal">Mục tiêu: Nhận diện đúng monome &amp; công thức mắt xích</div>
+      </div>
+
+      <div class="concept-box">
+        <strong>Tia chớp lý thuyết:</strong> <em>Monome</em> là phân tử nhỏ kết hợp tạo nên <em>polymer</em>; phần lặp lại nhiều lần gọi là <em>mắt xích</em>; số lượng mắt xích <em>n</em> là <em>hệ số polymer hóa</em>.
+      </div>
+
+      <div class="q-box" id="qbox-1">
+        <div class="q-stem"><span class="q-num">Câu 1.</span> Monome dùng để tổng hợp PVC (poly(vinyl chloride)) là chất nào sau đây?</div>
+        <div class="options-grid">
+          <label class="opt-label"><input type="radio" name="q1" value="A" onchange="updateProgress()" /> A. CH<sub>2</sub>=CH<sub>2</sub></label>
+          <label class="opt-label"><input type="radio" name="q1" value="B" onchange="updateProgress()" /> B. CH<sub>2</sub>=CHCl</label>
+          <label class="opt-label"><input type="radio" name="q1" value="C" onchange="updateProgress()" /> C. CH<sub>2</sub>=CH-CH<sub>3</sub></label>
+          <label class="opt-label"><input type="radio" name="q1" value="D" onchange="updateProgress()" /> D. CF<sub>2</sub>=CF<sub>2</sub></label>
+        </div>
+        <div class="explain-box" id="exp-1"><strong>Đáp án B:</strong> Vinyl chloride có công thức CH<sub>2</sub>=CHCl, trùng hợp tạo ra (-CH<sub>2</sub>-CHCl-)<sub>n</sub>.</div>
+      </div>
+
+      <div class="q-box" id="qbox-2">
+        <div class="q-stem"><span class="q-num">Câu 2.</span> Mắt xích của poly(methyl methacrylate) (thủy tinh hữu cơ plexiglas) có phân tử khối bằng bao nhiêu? (Cho H = 1, C = 12, O = 16)</div>
+        <div class="options-grid">
+          <label class="opt-label"><input type="radio" name="q2" value="A" onchange="updateProgress()" /> A. 86</label>
+          <label class="opt-label"><input type="radio" name="q2" value="B" onchange="updateProgress()" /> B. 100</label>
+          <label class="opt-label"><input type="radio" name="q2" value="C" onchange="updateProgress()" /> C. 104</label>
+          <label class="opt-label"><input type="radio" name="q2" value="D" onchange="updateProgress()" /> D. 72</label>
+        </div>
+        <div class="explain-box" id="exp-2"><strong>Đáp án B:</strong> Methyl methacrylate là CH<sub>2</sub>=C(CH<sub>3</sub>)-COOCH<sub>3</sub> (C<sub>5</sub>H<sub>8</sub>O<sub>2</sub>) có M = 5×12 + 8×1 + 2×16 = 100.</div>
+      </div>
+
+      <div class="q-box" id="qbox-3">
+        <div class="q-stem"><span class="q-num">Câu 3.</span> Điền tên gọi phổ biến của polymer có công thức (-CF<sub>2</sub>-CF<sub>2</sub>-)<sub>n</sub> (viết thường, không dấu hoặc đúng tên gọi):</div>
+        <input class="short-ans" id="q3" type="text" placeholder="Ví dụ: teflon..." oninput="updateProgress()" />
+        <div class="explain-box" id="exp-3"><strong>Đáp án: teflon</strong> (poly(tetrafluoroethylene) – dùng làm lớp chống dính cho chảo, nồi).</div>
+      </div>
+    </section>
+
+    <!-- CHẶNG 2 -->
+    <section class="stage-card s2">
+      <div class="stage-head">
+        <div>
+          <span class="stage-badge">CHẶNG 2 • VƯỢT CHƯỚNG NGẠI VẬT</span>
+          <h2>Trùng Hợp Hay Trùng Ngưng?</h2>
+        </div>
+        <div class="stage-goal">Mục tiêu: Phân biệt cơ chế tạo mạch polymer</div>
+      </div>
+
+      <div class="concept-box">
+        <strong>Tia chớp lý thuyết:</strong> <em>Trùng hợp</em> nối nhiều monome có liên kết bội hoặc vòng kém bền mà <em>không tách ra phân tử nhỏ</em>. <em>Trùng ngưng</em> tạo polymer đồng thời <em>giải phóng phân tử nhỏ</em> (như H<sub>2</sub>O) khi các nhóm chức phản ứng với nhau.
+      </div>
+
+      <div class="q-box" id="qbox-4">
+        <div class="q-stem"><span class="q-num">Câu 4.</span> Polymer nào sau đây được điều chế bằng phản ứng <strong>trùng ngưng</strong>?</div>
+        <div class="options-grid">
+          <label class="opt-label"><input type="radio" name="q4" value="A" onchange="updateProgress()" /> A. Polyethylene (PE)</label>
+          <label class="opt-label"><input type="radio" name="q4" value="B" onchange="updateProgress()" /> B. Polypropylene (PP)</label>
+          <label class="opt-label"><input type="radio" name="q4" value="C" onchange="updateProgress()" /> C. Poly(hexamethylene adipamide) (nylon-6,6)</label>
+          <label class="opt-label"><input type="radio" name="q4" value="D" onchange="updateProgress()" /> D. Polystyrene (PS)</label>
+        </div>
+        <div class="explain-box" id="exp-4"><strong>Đáp án C:</strong> Nylon-6,6 tạo thành từ phản ứng trùng ngưng giữa hexamethylenediamine và adipic acid, tách ra phân tử H<sub>2</sub>O.</div>
+      </div>
+
+      <div class="q-box" id="qbox-5">
+        <div class="q-stem"><span class="q-num">Câu 5.</span> Điều kiện cần về cấu tạo của monome để tham gia phản ứng trùng hợp là gì?</div>
+        <div class="options-grid">
+          <label class="opt-label"><input type="radio" name="q5" value="A" onchange="updateProgress()" /> A. Có ít nhất hai nhóm chức có khả năng phản ứng</label>
+          <label class="opt-label"><input type="radio" name="q5" value="B" onchange="updateProgress()" /> B. Có liên kết bội (C=C, C≡C) hoặc vòng kém bền</label>
+          <label class="opt-label"><input type="radio" name="q5" value="C" onchange="updateProgress()" /> C. Bắt buộc phải là hydrocarbon no mạch hở</label>
+          <label class="opt-label"><input type="radio" name="q5" value="D" onchange="updateProgress()" /> D. Phân tử khối phải lớn hơn 500</label>
+        </div>
+        <div class="explain-box" id="exp-5"><strong>Đáp án B:</strong> Liên kết bội hoặc vòng kém bền mở ra giúp nối các mắt xích trong phản ứng trùng hợp.</div>
+      </div>
+
+      <div class="q-box" id="qbox-6">
+        <div class="q-stem"><span class="q-num">Câu 6.</span> Caprolactam trùng hợp mở vòng tạo ra polymer thuộc loại tơ nào? (Ghi ngắn gọn, ví dụ: tơ capron)</div>
+        <input class="short-ans" id="q6" type="text" placeholder="Nhập tên tơ..." oninput="updateProgress()" />
+        <div class="explain-box" id="exp-6"><strong>Đáp án: tơ capron</strong> (polycaproamide – một loại tơ polyamide bền, dai).</div>
+      </div>
+    </section>
+
+    <!-- CHẶNG 3 -->
+    <section class="stage-card s3">
+      <div class="stage-head">
+        <div>
+          <span class="stage-badge">CHẶNG 3 • BỨT PHÁ</span>
+          <h2>Vật Liệu &amp; Ứng Dụng Đời Sống</h2>
+        </div>
+        <div class="stage-goal">Mục tiêu: Kết nối tính chất với chất dẻo, tơ, cao su</div>
+      </div>
+
+      <div class="concept-box">
+        <strong>Tia chớp lý thuyết:</strong> Tơ tổng hợp chia thành <em>tơ polyamide</em> (như nylon-6,6, tơ capron) và <em>tơ polyester</em> (như tơ lapsan). Lưu hóa cao su giúp tăng tính đàn hồi, độ bền cơ và nhiệt.
+      </div>
+
+      <div class="q-box" id="qbox-7">
+        <div class="q-stem"><span class="q-num">Câu 7.</span> Phát biểu nào sau đây <strong>không đúng</strong>?</div>
+        <div class="options-grid">
+          <label class="opt-label"><input type="radio" name="q7" value="A" onchange="updateProgress()" /> A. Tơ tằm và len thuộc loại tơ thiên nhiên</label>
+          <label class="opt-label"><input type="radio" name="q7" value="B" onchange="updateProgress()" /> B. Tơ nitron (olon) thường dùng đan áo rét</label>
+          <label class="opt-label"><input type="radio" name="q7" value="C" onchange="updateProgress()" /> C. Tơ visco là tơ tổng hợp hoàn toàn từ dầu mỏ</label>
+          <label class="opt-label"><input type="radio" name="q7" value="D" onchange="updateProgress()" /> D. Cao su buna-S được tổng hợp từ buta-1,3-diene và styrene</label>
+        </div>
+        <div class="explain-box" id="exp-7"><strong>Đáp án C:</strong> Tơ visco là <em>tơ bán tổng hợp (tơ nhân tạo)</em>, chế biến từ cellulose (gỗ, tre, nứa).</div>
+      </div>
+
+      <div class="q-box" id="qbox-8">
+        <div class="q-stem"><span class="q-num">Câu 8.</span> Khi lưu hóa cao su thiên nhiên, người ta đun nóng cao su với chất nào để tạo cầu nối disulfide (-S-S-) giữa các mạch?</div>
+        <div class="options-grid">
+          <label class="opt-label"><input type="radio" name="q8" value="A" onchange="updateProgress()" /> A. Carbon (than hoạt tính)</label>
+          <label class="opt-label"><input type="radio" name="q8" value="B" onchange="updateProgress()" /> B. Sulfur (lưu huỳnh)</label>
+          <label class="opt-label"><input type="radio" name="q8" value="C" onchange="updateProgress()" /> C. Sodium chloride</label>
+          <label class="opt-label"><input type="radio" name="q8" value="D" onchange="updateProgress()" /> D. Ethanol</label>
+        </div>
+        <div class="explain-box" id="exp-8"><strong>Đáp án B:</strong> Lưu huỳnh (S) tạo liên kết ngang (-S-S-) giữa các mạch polyisoprene, giúp cao su bền và đàn hồi tốt hơn.</div>
+      </div>
+
+      <div class="q-box" id="qbox-9">
+        <div class="q-stem"><span class="q-num">Câu 9.</span> Ký hiệu nguyên tố hóa học dùng để lưu hóa cao su là gì?</div>
+        <input class="short-ans" id="q9" type="text" placeholder="Nhập ký hiệu (ví dụ: S)..." oninput="updateProgress()" />
+        <div class="explain-box" id="exp-9"><strong>Đáp án: S</strong> (Sulfur – lưu huỳnh).</div>
+      </div>
+    </section>
+
+    <!-- CHẶNG 4 -->
+    <section class="stage-card s4">
+      <div class="stage-head">
+        <div>
+          <span class="stage-badge">CHẶNG 4 • VỀ ĐÍCH</span>
+          <h2>Thử Thách Định Lượng Điểm 9–10</h2>
+        </div>
+        <div class="stage-goal">Mục tiêu: Tính hệ số polymer hóa n &amp; khối lượng polymer</div>
+      </div>
+
+      <div class="mini-calc">
+        <div class="mini-calc-title">Công cụ kiểm tra nhanh phân tử khối mắt xích &amp; hệ số polymer hóa (n)</div>
+        <div class="calc-controls">
+          <select id="polyPreset" onchange="calcPolymer()">
+            <option value="28">PE (-CH2-CH2-) — M mắt xích = 28</option>
+            <option value="42">PP (-CH2-CH(CH3)-) — M mắt xích = 42</option>
+            <option value="62.5">PVC (-CH2-CHCl-) — M mắt xích = 62,5</option>
+            <option value="104">PS (-CH2-CH(C6H5)-) — M mắt xích = 104</option>
+            <option value="100">PMMA (thủy tinh hữu cơ) — M mắt xích = 100</option>
+          </select>
+          <input id="targetMass" type="number" value="28000" min="1" step="any" placeholder="Phân tử khối polymer" oninput="calcPolymer()" />
+        </div>
+        <div class="calc-result" id="calcOut">Hệ số polymer hóa n = 1000</div>
+      </div>
+
+      <div class="q-box" id="qbox-10">
+        <div class="q-stem"><span class="q-num">Câu 10.</span> Một mẫu polyethylene (PE) có phân tử khối trung bình là 28 000. Hệ số polymer hóa <em>n</em> của mẫu PE này là bao nhiêu?</div>
+        <div class="options-grid">
+          <label class="opt-label"><input type="radio" name="q10" value="A" onchange="updateProgress()" /> A. 500</label>
+          <label class="opt-label"><input type="radio" name="q10" value="B" onchange="updateProgress()" /> B. 1000</label>
+          <label class="opt-label"><input type="radio" name="q10" value="C" onchange="updateProgress()" /> C. 2000</label>
+          <label class="opt-label"><input type="radio" name="q10" value="D" onchange="updateProgress()" /> D. 400</label>
+        </div>
+        <div class="explain-box" id="exp-10"><strong>Đáp án B:</strong> Mắt xích -CH<sub>2</sub>-CH<sub>2</sub>- có khối lượng 28 → n = 28 000 / 28 = 1000.</div>
+      </div>
+
+      <div class="q-box" id="qbox-11">
+        <div class="q-stem"><span class="q-num">Câu 11.</span> Trùng hợp 10,4 kg styrene (hiệu suất phản ứng đạt 80%) thu được bao nhiêu kg polystyrene (PS)?</div>
+        <div class="options-grid">
+          <label class="opt-label"><input type="radio" name="q11" value="A" onchange="updateProgress()" /> A. 10,4 kg</label>
+          <label class="opt-label"><input type="radio" name="q11" value="B" onchange="updateProgress()" /> B. 8,32 kg</label>
+          <label class="opt-label"><input type="radio" name="q11" value="C" onchange="updateProgress()" /> C. 7,8 kg</label>
+          <label class="opt-label"><input type="radio" name="q11" value="D" onchange="updateProgress()" /> D. 13,0 kg</label>
+        </div>
+        <div class="explain-box" id="exp-11"><strong>Đáp án B:</strong> Phản ứng trùng hợp bảo toàn khối lượng mắt xích nên m<sub>PS lý thuyết</sub> = 10,4 kg. Với H = 80% → m<sub>PS thực tế</sub> = 10,4 × 80% = 8,32 kg.</div>
+      </div>
+
+      <div class="q-box" id="qbox-12">
+        <div class="q-stem"><span class="q-num">Câu 12.</span> Trùng hợp 5,2 gam styrene (M = 104 g/mol) với hiệu suất 100%, thu được bao nhiêu gam polystyrene? (Chỉ nhập số, ví dụ: 5.2)</div>
+        <input class="short-ans" id="q12" type="text" placeholder="Nhập số gam..." oninput="updateProgress()" />
+        <div class="explain-box" id="exp-12"><strong>Đáp án: 5.2</strong> (hoặc 5,2 gam – khối lượng polymer bằng khối lượng monome tham gia phản ứng trùng hợp khi H = 100%).</div>
+      </div>
+    </section>
+
+    <div class="dock">
+      <div class="score-readout">
+        <span id="scoreText">Điểm: — / 12</span>
+        <span class="rank-pill" id="rankText">Chưa chấm</span>
+      </div>
+      <div class="dock-btns">
+        <button class="btn btn-grade" type="button" onclick="gradeAll()">Chấm điểm &amp; Xếp hạng</button>
+        <button class="btn btn-explain" type="button" onclick="toggleAllExplains()">Hiện / Ẩn Lời giải</button>
+        <button class="btn btn-reset" type="button" onclick="resetAll()">Làm lại</button>
+        <button class="btn btn-print" type="button" onclick="window.print()">In / Lưu PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const mcqKey = {
+      q1: "B",
+      q2: "B",
+      q4: "C",
+      q5: "B",
+      q7: "C",
+      q8: "B",
+      q10: "B",
+      q11: "B"
+    };
+
+    const textKey = {
+      q3: ["teflon", "poly(tetrafluoroethylene)", "ptfe"],
+      q6: ["to capron", "tơ capron", "capron"],
+      q9: ["s", "lưu huỳnh", "luu huynh", "sulfur"],
+      q12: ["5.2", "5,2"]
+    };
+
+    function norm(s) {
+      return (s || "").trim().toLowerCase().replace(/\s+/g, " ");
+    }
+
+    function getAnsweredCount() {
+      let count = 0;
+      Object.keys(mcqKey).forEach((name) => {
+        if (document.querySelector(`input[name="${name}"]:checked`)) count++;
+      });
+      Object.keys(textKey).forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && norm(el.value) !== "") count++;
+      });
+      return count;
+    }
+
+    function updateProgress() {
+      const done = getAnsweredCount();
+      const total = 12;
+      const pct = Math.round((done / total) * 100);
+      document.getElementById("progressText").textContent = `Tiến độ hoàn thành: ${done} / ${total} câu`;
+      document.getElementById("progressPct").textContent = `${pct}%`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+    }
+
+    function calcPolymer() {
+      const mUnit = parseFloat(document.getElementById("polyPreset").value);
+      const mTotal = parseFloat(document.getElementById("targetMass").value);
+      const out = document.getElementById("calcOut");
+      if (!mTotal || mTotal <= 0) {
+        out.textContent = "Hãy nhập khối lượng lớn hơn 0.";
+        return;
+      }
+      const n = mTotal / mUnit;
+      const formatted = Number.isInteger(n) ? n : n.toFixed(2);
+      out.textContent = `Hệ số polymer hóa n = ${mTotal} / ${mUnit} = ${formatted}`;
+    }
+
+    function gradeAll() {
+      let correctCount = 0;
+
+      for (let i = 1; i <= 12; i++) {
+        const box = document.getElementById(`qbox-${i}`);
+        const exp = document.getElementById(`exp-${i}`);
+        box.classList.remove("correct", "wrong");
+
+        let isRight = false;
+        const qName = `q${i}`;
+        if (mcqKey[qName]) {
+          const picked = document.querySelector(`input[name="${qName}"]:checked`);
+          isRight = picked && picked.value === mcqKey[qName];
+        } else if (textKey[qName]) {
+          const val = norm(document.getElementById(qName).value);
+          isRight = textKey[qName].includes(val);
+        }
+
+        if (isRight) {
+          correctCount++;
+          box.classList.add("correct");
+        } else {
+          box.classList.add("wrong");
+        }
+        exp.classList.add("show");
+      }
+
+      const score10 = ((correctCount / 12) * 10).toFixed(2);
+      let rank = "Cần ôn lại trọng tâm";
+      if (correctCount >= 11) rank = "Kỹ sư Polymer xuất sắc";
+      else if (correctCount >= 8) rank = "Nhà chinh phục vững vàng";
+      else if (correctCount >= 5) rank = "Khởi đầu tốt";
+
+      document.getElementById("scoreText").textContent = `Đúng ${correctCount}/12 (${score10}/10 điểm)`;
+      document.getElementById("rankText").textContent = rank;
+    }
+
+    function toggleAllExplains() {
+      for (let i = 1; i <= 12; i++) {
+        document.getElementById(`exp-${i}`).classList.toggle("show");
+      }
+    }
+
+    function resetAll() {
+      Object.keys(mcqKey).forEach((name) => {
+        document.querySelectorAll(`input[name="${name}"]`).forEach((r) => (r.checked = false));
+      });
+      Object.keys(textKey).forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+      });
+      for (let i = 1; i <= 12; i++) {
+        document.getElementById(`qbox-${i}`).classList.remove("correct", "wrong");
+        document.getElementById(`exp-${i}`).classList.remove("show");
+      }
+      document.getElementById("scoreText").textContent = "Điểm: — / 12";
+      document.getElementById("rankText").textContent = "Chưa chấm";
+      updateProgress();
+    }
+  </script>
+</body>
+</html>
